@@ -1,0 +1,522 @@
+<!-- CSS ESTILOS-->
+
+/* =========================================================
+   UTILIDADES GENERALES
+========================================================= */
+.text-justify { text-align: justify; }
+html { scroll-behavior: smooth; }
+section { scroll-margin-top: 90px; }
+
+/* =========================================================
+   CARRUSEL RESPONSIVO (todas las pantallas)
+========================================================= */
+#carouselExampleCaptions {
+  position: relative;
+  overflow: hidden;
+  height: 60vh;                 /* altura adaptable desktop */
+  min-height: 420px;
+  margin-bottom: 1rem;
+}
+
+#carouselExampleCaptions .carousel-inner,
+#carouselExampleCaptions .carousel-item {
+  height: 100%;
+}
+
+#carouselExampleCaptions .carousel-item {
+  position: relative;
+}
+
+#carouselExampleCaptions .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;            /* llena sin deformarse */
+  object-position: center 35%;  /* ajusta el foco vertical */
+  display: block;
+}
+
+/* Overlay para mejorar legibilidad del texto */
+#carouselExampleCaptions .carousel-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(0,0,0,.50), rgba(0,0,0,.20)),
+    linear-gradient(90deg, rgba(0,0,0,.45), transparent 55%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Caja de texto centrada */
+#carouselExampleCaptions .carousel-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: min(920px, 92%);
+  text-align: left;
+}
+
+.caption-box {
+  background: rgba(124, 160, 239, 0.08);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 20px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 10px 30px rgba(73, 100, 250, 0.21);
+}
+
+/* Tipografía del carrusel */
+.hero-title {
+  font-weight: 700;
+  line-height: 1.15;
+  font-size: clamp(1.6rem, 2.5vw + .8rem, 2.6rem);
+  margin-bottom: .5rem;
+}
+
+.hero-sub {
+  font-weight: 400;
+  line-height: 1.4;
+  font-size: clamp(.98rem, 1.1vw + .6rem, 1.2rem);
+}
+
+/* Indicadores y flechas */
+#carouselExampleCaptions .carousel-indicators [data-bs-target] {
+  background-color: rgba(255,255,255,.9);
+}
+#carouselExampleCaptions .carousel-control-prev-icon,
+#carouselExampleCaptions .carousel-control-next-icon {
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.5));
+}
+
+/* ===== Breakpoints ===== */
+
+/* Tablets */
+@media (max-width: 992px) {
+  #carouselExampleCaptions {
+    height: 48vh;
+    min-height: 320px;
+  }
+}
+
+/* Móviles */
+@media (max-width: 576px) {
+  #carouselExampleCaptions {
+    height: 42vh;
+    min-height: 260px;
+    margin-bottom: .75rem;
+  }
+  #carouselExampleCaptions .carousel-caption {
+    top: 32%;
+    transform: translate(-50%, -32%);
+  }
+  .caption-box { padding: .85rem 1rem; }
+  .hero-title { font-size: 1.35rem; }
+  .hero-sub { font-size: .98rem; }
+}
+
+/* Opcional: ajustar foco por slide si alguna se corta raro */
+#carouselExampleCaptions .carousel-item:nth-child(1) img { object-position: center 25%; }
+#carouselExampleCaptions .carousel-item:nth-child(2) img { object-position: center 35%; }
+#carouselExampleCaptions .carousel-item:nth-child(3) img { object-position: center 22%; }
+
+
+/* =========================================================
+   SECCIÓN SERVICIOS
+========================================================= */
+#servicios {
+  scroll-margin-top: 90px;
+}
+
+.services-wrap {
+  max-width: 1100px;
+}
+
+.service-card {
+  border: 1px solid rgba(0,0,0,.06) !important;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.06);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.10);
+}
+
+.service-thumb {
+  width: 160px;  /* tamaño mini imagen */
+}
+
+@media (min-width: 992px) {
+  .service-thumb { width: 200px; }
+}
+
+.service-thumb .ratio > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+}
+
+.service-card.even .service-thumb .ratio > img {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+.service-title {
+  letter-spacing: .3px;
+  font-weight: 700;
+  margin-bottom: .25rem;
+}
+
+.service-text { 
+  color: #4b5563;
+  margin: 0;
+}
+
+.badge-cap {
+  background: #0d6efd10;
+  color: #0d6efd;
+  border: 1px solid #0d6efd30;
+  font-weight: 600;
+}
+
+/* ===== Ajustes finos del carrusel en móvil ===== */
+@media (max-width: 576px){
+  /* 1) Carrusel más bajito en cel */
+  #carouselExampleCaptions{
+    height: 38vh;          /* antes 40–58vh */
+    min-height: 240px;
+    margin-bottom: .5rem;
+  }
+
+  /* 2) Centrado del caption un poco más abajo */
+  #carouselExampleCaptions .carousel-caption{
+    top: 52%;
+    transform: translate(-50%, -52%);
+    width: 92%;
+  }
+
+  /* 3) Caja más compacta */
+  .caption-box{
+    padding: .6rem .8rem;
+    border-radius: 10px;
+    background: rgba(0,0,0,.35);    /* más contraste, menos grande */
+    backdrop-filter: none;           /* evita “peso” visual */
+  }
+
+  /* 4) Títulos y párrafos más pequeños/altos de línea */
+  .hero-title{
+    font-size: clamp(1.15rem, 4.2vw + .6rem, 1.55rem);
+    line-height: 1.15;
+    margin-bottom: .35rem !important;  /* espacio entre título y párrafo */
+  }
+  .hero-sub{
+    font-size: .95rem;
+    line-height: 1.25;
+  }
+
+  /* 5) Imagen: foco un poco más arriba para no cortar texto */
+  #carouselExampleCaptions .carousel-item img{
+    object-position: center 20%;
+  }
+
+  /* 6) Logo del navbar un poco más chico para ganar aire arriba */
+  .navbar-brand img{
+    max-height: 36px;   /* ajusta si hace falta */
+    width: auto;
+  }
+}
+
+/* Tablets pequeñas */
+@media (min-width: 577px) and (max-width: 768px){
+  #carouselExampleCaptions{ height: 45vh; min-height: 280px; }
+  .hero-title{ font-size: clamp(1.3rem, 2.5vw + .6rem, 1.9rem); }
+  .hero-sub{ font-size: 1rem; }
+  #carouselExampleCaptions .carousel-caption{ top: 50%; transform: translate(-50%,-50%); }
+}
+
+/* === SECCIÓN POR QUÉ ELEGIRNOS === */
+#por-que-elegirnos {
+  background-image: url("images/portada.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  color: #0e2240;
+  padding: 90px 0;
+  overflow: hidden;
+}
+
+/* Capa de oscurecimiento sutil */
+#por-que-elegirnos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.15); /* tono claro para contraste */
+  z-index: 0;
+}
+
+/* Contenedor sobre la capa */
+#por-que-elegirnos .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Título */
+#por-que-elegirnos h2 {
+  font-weight: 700;
+  color: #0e2240;
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: none;
+  margin-bottom: 50px;
+}
+
+/* Lista sin estilos predeterminados */
+#por-que-elegirnos ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: elegidos;
+}
+
+/* Ítems numerados con barras suaves */
+#por-que-elegirnos li {
+  position: relative;
+  padding-left: 85px;
+  padding-right: 20px;
+  margin-bottom: 22px;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #0e2240;
+  background: rgba(255, 255, 255, 0.05); /* más translúcido */
+  border-radius: 12px;
+  border: none;
+  counter-increment: elegidos;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(3px); /* efecto vidrio */
+}
+
+#por-que-elegirnos li:hover {
+  transform: translateX(8px);
+}
+
+/* Números circulares con gradiente */
+#por-que-elegirnos li::before {
+  content: counter(elegidos);
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #f4a51c, #004a9f);
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Ajuste de ancho y centrado */
+#por-que-elegirnos .col-md-8 {
+  max-width: 750px;
+  margin: auto;
+  text-align: justify;
+}
+
+
+
+
+
+/* BackGround Quienes somos */
+#quienes-somos {
+  background: linear-gradient(135deg, #002b67 0%, #004a9f 50%, #f4a51c 100%);
+  border-radius: 60px;
+  padding: 60px 20px;
+  color: white;
+  text-align: center;
+  margin: 60px auto;
+  max-width: 1100px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Patrón geométrico sutil (como el de tu imagen de referencia) */
+#quienes-somos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("images/patron-fondo-azul.svg") center/contain repeat;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+#quienes-somos .container {
+  position: relative;
+  z-index: 1;
+}
+
+#quienes-somos h2 {
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+}
+
+#quienes-somos p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/*Contacto*/
+#contacto {
+  background: linear-gradient(135deg, #001b56 0%, #003c82 60%, #f4a51c 100%);
+  border-radius: 50px;
+  color: white;
+  text-align: center;
+  margin-top: 60px;
+  padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Patrón decorativo sutil */
+#contacto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("images/patron-fondo-azul.svg") center/cover no-repeat;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+#contacto .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Tarjetas de contacto */
+.contacto-card {
+  border-radius: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contacto-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+#contacto h2 {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#contacto a {
+  word-break: break-word;
+}
+
+/* ===== Aviso de Privacidad (estilos locales) ===== */
+  #aviso-privacidad .avp-card{
+    max-width: 920px;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,.06);
+  }
+  #aviso-privacidad .avp-header{
+    background: linear-gradient(135deg,#0b2b5a 0%, #123e83 60%);
+    color:#fff;
+    padding: 18px 22px;
+  }
+  #aviso-privacidad .avp-body{
+    padding: 22px;
+  }
+  #aviso-privacidad h1, #aviso-privacidad h2{
+    letter-spacing:.2px;
+  }
+  #aviso-privacidad p, #aviso-privacidad li{
+    color:#283141;
+  }
+  #aviso-privacidad h2 {
+      font-size: 1.2rem;
+      color: #123e83;
+      margin-top: 25px;
+    }
+  #aviso-privacidad a{
+    color:#0b4aa6;
+    text-decoration:none;
+  }
+  #aviso-privacidad a:hover{
+    text-decoration:underline;
+  }
+  /* Bullet limpio */
+  #aviso-privacidad ul{ padding-left:1.1rem; margin-bottom:.75rem;}
+  #aviso-privacidad li{ margin-bottom:.35rem;}
+  /* Responsive */
+  @media (max-width: 576px){
+    #aviso-privacidad .avp-body{ padding:16px; }
+    #aviso-privacidad .avp-header{ padding:14px 16px;}
+  }
+
+/*Términos y condiciones*/
+    body {
+      background-color: #f6f8fb;
+      font-family: "Poppins", sans-serif;
+    }
+    #terminos {
+      max-width: 920px;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.07);
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    #terminos header {
+      background: linear-gradient(135deg,#0b2b5a 0%, #123e83 60%);
+      color: #fff;
+      padding: 20px 25px;
+    }
+    #terminos header h1 {
+      font-size: 1.6rem;
+      margin: 0;
+    }
+    #terminos .contenido {
+      padding: 25px;
+      color: #2c2c2c;
+      line-height: 1.7;
+    }
+    #terminos h2 {
+      font-size: 1.2rem;
+      color: #123e83;
+      margin-top: 25px;
+    }
+    #terminos a {
+      color: #0b4aa6;
+      text-decoration: none;
+    }
+    #terminos a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      #terminos {
+        margin: 25px 12px;
+      }
+      #terminos .contenido {
+        padding: 18px;
+      }
+    }
